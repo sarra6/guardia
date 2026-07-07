@@ -1,0 +1,12 @@
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\config\CorsConfig.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\controller\AuthController.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\controller\ChauffeurController.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\controller\IAController.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\controller\SinistreController.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\dto\AuthRequest.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\dto\AuthResponse.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\GuardiaApplication.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\model\Chauffeur.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\model\PredictionResponse.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\model\Sinistre.java
+C:\Users\sarra\OneDrive\Desktop\GUARDIA\guardia-backend\src\main\java\tn\guardia\service\MockDataService.java

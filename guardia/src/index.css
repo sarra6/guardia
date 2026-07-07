@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg:         #F1F5F9;
+  --c-card:       #FFFFFF;
+  --c-elevated:   #F8FAFC;
+  --c-border:     #E2E8F0;
+  --c-border-s:   #CBD5E1;
+  --c-brand:      #4F6EF7;
+  --c-brand-l:    #7CABF7;
+  --c-brand-glow: rgba(79, 110, 247, 0.12);
+  --c-high:       #EF4444;
+  --c-med:        #F59E0B;
+  --c-low:        #10B981;
+  --c-ai:         #7C3AED;
+  --c-ai-glow:    rgba(124, 58, 237, 0.10);
+  --c-t1:         #0F172A;
+  --c-t2:         #475569;
+  --c-t3:         #94A3B8;
+  --c-map-tiles:  'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+}
+
+[data-theme='dark'] {
+  --c-bg:         #060B14;
+  --c-card:       rgba(17, 24, 39, 0.88);
+  --c-elevated:   #1C2333;
+  --c-border:     rgba(30, 45, 64, 0.75);
+  --c-border-s:   rgba(45, 64, 89, 0.95);
+  --c-brand:      #4F8EF7;
+  --c-brand-l:    #7CABF7;
+  --c-brand-glow: rgba(79, 142, 247, 0.14);
+  --c-high:       #F05454;
+  --c-med:        #F5A623;
+  --c-low:        #10B981;
+  --c-ai:         #9B5CF6;
+  --c-ai-glow:    rgba(155, 92, 246, 0.16);
+  --c-t1:         #F1F5F9;
+  --c-t2:         #94A3B8;
+  --c-t3:         #475569;
+  --c-map-tiles:  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html, body, #root {
+  background: var(--c-bg);
+  color: var(--c-t1);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5 { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; }
+
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:var(--c-bg); }
+::-webkit-scrollbar-thumb { background:var(--c-border-s); border-radius:3px; }
+
+/* === HERO BG PARALLAX DECORATION === */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-bg .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.35;
+  animation: orb-float 22s ease-in-out infinite alternate;
+}
+.hero-bg .orb.o1 {
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(79,110,247,0.45), rgba(79,110,247,0));
+  top: -160px; left: -120px;
+  animation-delay: -4s;
+}
+.hero-bg .orb.o2 {
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, rgba(124,58,237,0.45), rgba(124,58,237,0));
+  bottom: -100px; right: -140px;
+  animation-delay: -10s;
+}
+.hero-bg .orb.o3 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(16,185,129,0.32), rgba(16,185,129,0));
+  top: 38%; left: 52%;
+  animation-delay: -2s;
+}
+
+@keyframes orb-float {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(36px, -28px) scale(1.06); }
+  100% { transform: translate(-18px, 18px) scale(0.94); }
+}
+
+
+/* === GLASS CARDS === */
+
+.g-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 12px 28px rgba(0,0,0,0.04);
+}
+.g-card:hover {
+  border-color: var(--c-border-s);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+
+.g-card-ai {
+  background: var(--c-ai-glow);
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  border-left: 3px solid var(--c-ai);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 12px 28px rgba(0,0,0,0.04);
+}
+
+
+/* === BUTTONS === */
+
+.g-btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  background: linear-gradient(135deg, var(--c-brand), var(--c-brand-l));
+  color: #fff;
+  border: none; border-radius: 12px;
+  padding: 10px 22px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  cursor: pointer;
+  transition: all 0.22s;
+  box-shadow: 0 8px 20px rgba(79, 110, 247, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+.g-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0));
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.g-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 110, 247, 0.42);
+}
+.g-btn-primary:hover::after { opacity: 1; }
+.g-btn-primary:active { transform: translateY(0); }
+
+.g-btn-outline {
+  display:inline-flex; align-items:center; gap:8px;
+  background: transparent;
+  color: var(--c-brand);
+  border: 1px solid var(--c-brand);
+  border-radius: 12px; padding: 10px 22px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: all 0.22s;
+}
+.g-btn-outline:hover { background:var(--c-brand-glow); transform: translateY(-2px); }
+.g-btn-outline:active { transform: translateY(0); }
+
+.g-btn-ghost {
+  background: transparent; color: var(--c-t2);
+  border: 1px solid var(--c-border);
+  border-radius: 12px; padding: 10px 18px;
+  font-size: 13px; cursor: pointer; transition: all 0.22s;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+.g-btn-ghost:hover {
+  background:var(--c-elevated); color:var(--c-t1);
+  border-color: var(--c-border-s);
+}
+
+
+/* === INPUTS === */
+
+.g-input {
+  width:100%;
+  background: var(--c-card);
+  border:1px solid var(--c-border);
+  border-radius: 12px; color:var(--c-t1);
+  padding: 11px 16px; font-size: 14px;
+  font-family: 'Inter', sans-serif; outline:none;
+  transition: border-color 0.22s, box-shadow 0.22s, background 0.22s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.g-input:focus {
+  border-color: var(--c-brand);
+  box-shadow: 0 0 0 4px var(--c-brand-glow);
+  background: #FFFFFF;
+}
+.g-input::placeholder { color:var(--c-t3); }
+
+.g-label {
+  font-size: 12px;
+  color: var(--c-t2);
+  margin-bottom: 6px;
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+
+/* === BADGES === */
+
+.g-badge { display:inline-flex; align-items:center; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; font-family:'Plus Jakarta Sans',sans-serif; }
+.g-badge-high   { background:rgba(239,68,68,.10);   color:var(--c-high); }
+.g-badge-med    { background:rgba(245,158,11,.10);  color:var(--c-med); }
+.g-badge-low    { background:rgba(16,185,129,.10);  color:var(--c-low); }
+.g-badge-brand  { background:var(--c-brand-glow);   color:var(--c-brand); }
+.g-badge-ai     { background:var(--c-ai-glow);      color:var(--c-ai); }
+.g-badge-info   { background:rgba(71,85,105,.08); color:var(--c-t2); }
+
+.g-ai-tag {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--c-ai-glow);
+  border:1px solid rgba(124,58,237,0.22);
+  border-radius:22px; padding:5px 12px;
+  font-size:12px; font-weight:700; color:var(--c-ai);
+}
+
+
+/* === TABLE === */
+
+.g-table { width:100%; border-collapse:collapse; }
+.g-table th { padding:10px 14px; text-align:left; color:var(--c-t3); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--c-border); background:var(--c-elevated); }
+.g-table td { padding:13px 14px; border-bottom:1px solid var(--c-border); color:var(--c-t2); font-size:13px; }
+.g-table tr:hover td { background:var(--c-elevated); }
+.g-table tr:last-child td { border:none; }
+
+
+/* === DIVIDER === */
+
+.g-divider { border:none; border-top:1px solid var(--c-border); }
+
+
+/* === MAP / LEAFLET === */
+
+.leaflet-container {
+  background: #E2E8F0;
+  font-family: 'Inter', sans-serif;
+}
+.leaflet-control-zoom {
+  border: 1px solid var(--c-border) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+.leaflet-control-zoom a {
+  background: var(--c-card) !important;
+  color: var(--c-t1) !important;
+  border-bottom: 1px solid var(--c-border) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+}
+.leaflet-control-zoom a:hover {
+  background: var(--c-elevated) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(255,255,255,.8) !important;
+  color: var(--c-t3) !important;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18) !important;
+}
+.leaflet-popup-tip {
+  box-shadow: 0 4px 10px rgba(0,0,0,.12) !important;
+}
+
+
+/* === SPINNER === */
+
+.g-spinner {
+  width:18px; height:18px; border:2px solid var(--c-border);
+  border-top-color:var(--c-brand); border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
